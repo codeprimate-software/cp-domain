@@ -38,7 +38,6 @@ import org.cp.elements.lang.Visitable;
 import org.cp.elements.lang.Visitor;
 import org.cp.elements.lang.annotation.Dsl;
 import org.cp.elements.lang.annotation.FluentApi;
-import org.cp.elements.lang.annotation.NotNull;
 import org.cp.elements.lang.annotation.NullSafe;
 import org.cp.elements.lang.annotation.Nullable;
 import org.cp.elements.util.ComparatorResultBuilder;
@@ -96,7 +95,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see #builder(Country)
    */
   @Dsl
-  static @NotNull <T extends Address, BUILDER extends Address.Builder<T>> BUILDER builder() {
+  static <T extends Address, BUILDER extends Address.Builder<T>> BUILDER builder() {
     return builder(Country.localCountry());
   }
 
@@ -117,8 +116,9 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see org.cp.domain.geo.enums.Country
    * @see org.cp.elements.lang.annotation.Dsl
    */
-  @Dsl @NullSafe
-  static @NotNull <T extends Address, BUILDER extends Address.Builder<T>> BUILDER builder(@Nullable Country country) {
+  @Dsl
+  @NullSafe
+  static <T extends Address, BUILDER extends Address.Builder<T>> BUILDER builder(@Nullable Country country) {
     return AddressFactory.<T>getInstance(country).newAddressBuilder(country);
   }
 
@@ -133,7 +133,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see org.cp.domain.geo.model.Address
    */
   @Dsl
-  static @NotNull Address from(@NotNull Address address) {
+  static Address from(Address address) {
 
     Address copy = Address.Builder.from(address).build();
 
@@ -162,7 +162,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see org.cp.elements.lang.annotation.Dsl
    */
   @Dsl
-  static @NotNull <T extends Address> T of(@NotNull Street street, @NotNull City city, @NotNull PostalCode postalCode) {
+  static <T extends Address> T of(Street street, City city, PostalCode postalCode) {
     return of(street, city, postalCode, Country.localCountry());
   }
 
@@ -187,8 +187,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see org.cp.elements.lang.annotation.Dsl
    */
   @Dsl
-  static @NotNull <T extends Address> T of(@NotNull Street street, @NotNull City city, @NotNull PostalCode postalCode,
-      @Nullable Country country) {
+  static <T extends Address> T of(Street street, City city, PostalCode postalCode, @Nullable Country country) {
 
     return Address.<T, Address.Builder<T>>builder(country)
       .on(street)
@@ -347,7 +346,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    */
   @Dsl
   @SuppressWarnings("unchecked")
-  default @NotNull <T extends Address> T as(@Nullable Address.Type type) {
+  default <T extends Address> T as(@Nullable Address.Type type) {
     setType(type);
     return (T) this;
   }
@@ -362,7 +361,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see #as(Type)
    */
   @Dsl
-  default @NotNull <T extends Address> T asBilling() {
+  default <T extends Address> T asBilling() {
     return as(Address.Type.BILLING);
   }
 
@@ -376,7 +375,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see #as(Type)
    */
   @Dsl
-  default @NotNull <T extends Address> T asHome() {
+  default <T extends Address> T asHome() {
     return as(Address.Type.HOME);
   }
 
@@ -390,7 +389,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see #as(Type)
    */
   @Dsl
-  default @NotNull <T extends Address> T asMailing() {
+  default <T extends Address> T asMailing() {
     return as(Address.Type.MAILING);
   }
 
@@ -404,7 +403,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see #as(Type)
    */
   @Dsl
-  default @NotNull <T extends Address> T asPoBox() {
+  default <T extends Address> T asPoBox() {
     return as(Address.Type.PO_BOX);
   }
 
@@ -417,7 +416,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    * @see org.cp.elements.lang.Visitor#visit(Visitable)
    */
   @Override
-  default void accept(@NotNull Visitor visitor) {
+  default void accept(Visitor visitor) {
     visitor.visit(this);
   }
 
@@ -435,7 +434,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
    */
   @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
-  default int compareTo(@NotNull Address that) {
+  default int compareTo(Address that) {
 
     return ComparatorResultBuilder.<Comparable>create()
       .doCompare(this.getCountry().name(), that.getCountry().name())
@@ -471,7 +470,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @see #at(Coordinates)
      */
     @Dsl
-    public static <T extends Address> @NotNull Builder<T> from(@NotNull Address address) {
+    public static <T extends Address> Builder<T> from(Address address) {
 
       Assert.notNull(address, "Address to copy is required");
 
@@ -497,7 +496,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @return the configured {@link Street} for the {@link Address}.
      * @see org.cp.domain.geo.model.Street
      */
-    protected @NotNull Street getStreet() {
+    protected Street getStreet() {
       return this.street;
     }
 
@@ -507,7 +506,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @return the configured {@link City} for the {@link Address}.
      * @see org.cp.domain.geo.model.City
      */
-    protected @NotNull City getCity() {
+    protected City getCity() {
       return this.city;
     }
 
@@ -517,7 +516,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @return the configured {@link PostalCode} for the {@link Address}.
      * @see org.cp.domain.geo.model.PostalCode
      */
-    protected @NotNull PostalCode getPostalCode() {
+    protected PostalCode getPostalCode() {
       return this.postalCode;
     }
 
@@ -527,7 +526,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @return the configured {@link Country} for the {@link Address}.
      * @see org.cp.domain.geo.enums.Country
      */
-    protected @NotNull Country getCountry() {
+    protected Country getCountry() {
       return GeoUtils.resolveCountry(this.country);
     }
 
@@ -565,7 +564,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      */
     @Dsl
     @SuppressWarnings("unchecked")
-    public @NotNull <S extends Address.Builder<T>> S on(@NotNull Street street) {
+    public <S extends Address.Builder<T>> S on(Street street) {
       this.street = street;
       return (S) this;
     }
@@ -583,7 +582,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      */
     @Dsl
     @SuppressWarnings("unchecked")
-    public @NotNull <S extends Address.Builder<T>> S in(@NotNull City city) {
+    public <S extends Address.Builder<T>> S in(City city) {
       this.city = city;
       return (S) this;
     }
@@ -600,7 +599,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      */
     @Dsl
     @SuppressWarnings("unchecked")
-    public @NotNull <S extends Address.Builder<T>> S in(@NotNull Country country) {
+    public <S extends Address.Builder<T>> S in(Country country) {
       this.country = country;
       return (S) this;
     }
@@ -617,7 +616,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @see #in(Country)
      */
     @Dsl
-    public @NotNull <S extends Address.Builder<T>> S inLocalCountry() {
+    public <S extends Address.Builder<T>> S inLocalCountry() {
       return in(Country.localCountry());
     }
 
@@ -633,7 +632,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      */
     @Dsl
     @SuppressWarnings("unchecked")
-    public @NotNull <S extends Address.Builder<T>> S in(@NotNull PostalCode postalCode) {
+    public <S extends Address.Builder<T>> S in(PostalCode postalCode) {
       this.postalCode = postalCode;
       return (S) this;
     }
@@ -650,7 +649,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      */
     @Dsl
     @SuppressWarnings("unchecked")
-    public @NotNull <S extends Address.Builder<T>> S in(@NotNull Unit unit) {
+    public <S extends Address.Builder<T>> S in(Unit unit) {
       this.unit = unit;
       return (S) this;
     }
@@ -667,7 +666,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      */
     @Dsl
     @SuppressWarnings("unchecked")
-    public @NotNull <S extends Address.Builder<T>> S at(@Nullable Coordinates coordinates) {
+    public <S extends Address.Builder<T>> S at(@Nullable Coordinates coordinates) {
       this.coordinates = coordinates;
       return (S) this;
     }
@@ -685,8 +684,9 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @see org.cp.domain.geo.model.Address#of(Street, City, PostalCode, Country)
      * @see org.cp.domain.geo.model.Address#of(Street, City, PostalCode)
      */
-    @Dsl @Override
-    public @NotNull T build() {
+    @Dsl
+    @Override
+    public T build() {
 
       Assert.notNull(getStreet(), "Street is required");
       Assert.notNull(getCity(), "City is required");
@@ -735,7 +735,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * for the given {@link String abbreviation}.
      * @see #values()
      */
-    public static @NotNull Address.Type from(@Nullable String abbreviation) {
+    public static Address.Type from(@Nullable String abbreviation) {
 
       return Arrays.stream(values())
         .filter(type -> type.getAbbreviation().equalsIgnoreCase(StringUtils.trim(abbreviation)))
@@ -747,7 +747,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
     private final String abbreviation;
     private final String description;
 
-    Type(@NotNull String abbreviation, @NotNull String description) {
+    Type(String abbreviation, String description) {
 
       this.abbreviation = StringUtils.requireText(abbreviation,
         "An abbreviation for this Address.Type is required");
@@ -762,7 +762,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @return an {@link String abbreviation} for this {@link Address.Type}.
      * @see #getDescription()
      */
-    public @NotNull String getAbbreviation() {
+    public String getAbbreviation() {
       return this.abbreviation;
     }
 
@@ -772,7 +772,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @return a {@link String} describing this {@link Address.Type}.
      * @see #getAbbreviation()
      */
-    public @NotNull String getDescription() {
+    public String getDescription() {
       return this.description;
     }
 
@@ -793,7 +793,7 @@ public interface Address extends Cloneable, Comparable<Address>, Identifiable<Lo
      * @see #getDescription()
      */
     @Override
-    public @NotNull String toString() {
+    public String toString() {
       return getDescription().concat(isPoBox() ? StringUtils.EMPTY_STRING : " Address");
     }
   }
