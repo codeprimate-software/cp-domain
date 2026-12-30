@@ -39,7 +39,6 @@ import org.cp.elements.lang.Visitable;
 import org.cp.elements.lang.Visitor;
 import org.cp.elements.lang.annotation.Dsl;
 import org.cp.elements.lang.annotation.FluentApi;
-import org.cp.elements.lang.annotation.NotNull;
 import org.cp.elements.lang.annotation.Nullable;
 import org.cp.elements.util.ComparatorResultBuilder;
 
@@ -89,7 +88,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see org.cp.elements.lang.annotation.Dsl
    */
   @Dsl
-  static @NotNull PhoneNumber.Builder builder() {
+  static PhoneNumber.Builder builder() {
     return new PhoneNumber.Builder();
   }
 
@@ -104,7 +103,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see #builder()
    */
   @Dsl
-  static @NotNull PhoneNumber from(@NotNull PhoneNumber phoneNumber) {
+  static PhoneNumber from(PhoneNumber phoneNumber) {
 
     PhoneNumber.Builder phoneNumberBuilder = builder().from(phoneNumber);
 
@@ -140,8 +139,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see #builder()
    */
   @Dsl
-  static @NotNull PhoneNumber of(@NotNull AreaCode areaCode, @NotNull ExchangeCode exchangeCode,
-      @NotNull LineNumber lineNumber) {
+  static PhoneNumber of(AreaCode areaCode, ExchangeCode exchangeCode, LineNumber lineNumber) {
 
     return builder()
       .inAreaCode(areaCode)
@@ -159,7 +157,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @throws IllegalArgumentException if the given {@link String phone number} is not valid.
    * @see #of(AreaCode, ExchangeCode, LineNumber)
    */
-  static @NotNull PhoneNumber parse(@NotNull String phoneNumber) {
+  static PhoneNumber parse(String phoneNumber) {
 
     String phoneNumberDigits = toRawPhoneNumber(phoneNumber);
 
@@ -303,7 +301,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    */
   @Dsl
   @SuppressWarnings("unchecked")
-  default @NotNull <T extends PhoneNumber> T asType(@Nullable PhoneNumber.Type phoneNumberType) {
+  default <T extends PhoneNumber> T asType(@Nullable PhoneNumber.Type phoneNumberType) {
     setType(phoneNumberType);
     return (T) this;
   }
@@ -319,7 +317,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see #asType(PhoneNumber.Type)
    */
   @Dsl
-  default @NotNull <T extends PhoneNumber> T asCell() {
+  default <T extends PhoneNumber> T asCell() {
     return asType(PhoneNumber.Type.CELL);
   }
 
@@ -334,7 +332,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see #asType(PhoneNumber.Type)
    */
   @Dsl
-  default @NotNull <T extends PhoneNumber> T asLandline() {
+  default <T extends PhoneNumber> T asLandline() {
     return asType(PhoneNumber.Type.LANDLINE);
   }
 
@@ -349,7 +347,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see #asType(PhoneNumber.Type)
    */
   @Dsl
-  default @NotNull <T extends PhoneNumber> T asSatellite() {
+  default <T extends PhoneNumber> T asSatellite() {
     return asType(PhoneNumber.Type.SATELLITE);
   }
 
@@ -364,7 +362,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see #asType(PhoneNumber.Type)
    */
   @Dsl
-  default @NotNull <T extends PhoneNumber> T asVoip() {
+  default <T extends PhoneNumber> T asVoip() {
     return asType(PhoneNumber.Type.VOIP);
   }
 
@@ -448,7 +446,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    * @see org.cp.elements.lang.Visitor
    */
   @Override
-  default void accept(@NotNull Visitor visitor) {
+  default void accept(Visitor visitor) {
     visitor.visit(this);
   }
 
@@ -462,7 +460,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
    */
   @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
-  default int compareTo(@NotNull PhoneNumber that) {
+  default int compareTo(PhoneNumber that) {
 
     return ComparatorResultBuilder.<Comparable>create()
       .doCompare(this.getAreaCode(), that.getAreaCode())
@@ -497,7 +495,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.elements.lang.annotation.Dsl
      */
     @Dsl
-    public @NotNull Builder from(@NotNull PhoneNumber phoneNumber) {
+    public Builder from(PhoneNumber phoneNumber) {
 
       Assert.notNull(phoneNumber, "PhoneNumber to copy is required");
 
@@ -520,7 +518,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.domain.contact.phone.model.AreaCode
      */
     @Dsl
-    public @NotNull Builder inAreaCode(@NotNull AreaCode areaCode) {
+    public Builder inAreaCode(AreaCode areaCode) {
       this.areaCode = ObjectUtils.requireObject(areaCode, "AreaCode is required");
       return this;
     }
@@ -533,7 +531,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.domain.geo.enums.Country
      */
     @Dsl
-    public @NotNull Builder inCountry(@Nullable Country country) {
+    public Builder inCountry(@Nullable Country country) {
       this.country = country;
       return this;
     }
@@ -547,7 +545,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see #inCountry(Country)
      */
     @Dsl
-    public @NotNull Builder inLocalCountry() {
+    public Builder inLocalCountry() {
       return inCountry(Country.localCountry());
     }
 
@@ -560,7 +558,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.domain.contact.phone.model.ExchangeCode
      */
     @Dsl
-    public @NotNull Builder usingExchange(@NotNull ExchangeCode exchangeCode) {
+    public Builder usingExchange(ExchangeCode exchangeCode) {
       this.exchangeCode = ObjectUtils.requireObject(exchangeCode, "ExchangeCode is required");
       return this;
     }
@@ -573,7 +571,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.domain.contact.phone.model.Extension
      */
     @Dsl
-    public @NotNull Builder withExtension(@Nullable Extension extension) {
+    public Builder withExtension(@Nullable Extension extension) {
       this.extension = extension;
       return this;
     }
@@ -587,7 +585,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.domain.contact.phone.model.LineNumber
      */
     @Dsl
-    public @NotNull Builder withLineNumber(@NotNull LineNumber number) {
+    public Builder withLineNumber(LineNumber number) {
       this.lineNumber = ObjectUtils.requireObject(number, "LineNumber is required");
       return this;
     }
@@ -599,7 +597,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.elements.lang.annotation.Dsl
      */
     @Dsl
-    public @NotNull Builder withTextEnabled() {
+    public Builder withTextEnabled() {
       this.textEnabled = Boolean.TRUE;
       return this;
     }
@@ -612,7 +610,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @see org.cp.domain.contact.phone.model.PhoneNumber
      */
     @Override
-    public @NotNull PhoneNumber build() {
+    public PhoneNumber build() {
 
       AbstractPhoneNumber phoneNumber = new GenericPhoneNumber(this.areaCode, this.exchangeCode, this.lineNumber);
 
@@ -647,7 +645,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @throws IllegalArgumentException if the {@link String abbreviation} does not map to a {@link PhoneNumber.Type}.
      * @see PhoneNumber.Type#getAbbreviation()
      */
-    public static @NotNull PhoneNumber.Type from(@NotNull String abbreviation) {
+    public static PhoneNumber.Type from(String abbreviation) {
 
       return Arrays.stream(values())
         .filter(type -> type.getAbbreviation().equalsIgnoreCase(abbreviation))
@@ -666,7 +664,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      * @param abbreviation {@link String abbreviation} for this {@link PhoneNumber.Type}.
      * @param description {@link String description} of this {@link PhoneNumber.Type}.
      */
-    Type(@NotNull String abbreviation, @NotNull String description) {
+    Type(String abbreviation, String description) {
       this.abbreviation = StringUtils.requireText(abbreviation, "Abbreviation [%s] is required");
       this.description = StringUtils.requireText(description, "Description [%s] is required");
     }
@@ -676,7 +674,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      *
      * @return the {@link String abbreviation} for this {@link PhoneNumber.Type}.
      */
-    public @NotNull String getAbbreviation() {
+    public String getAbbreviation() {
       return this.abbreviation;
     }
 
@@ -685,7 +683,7 @@ public interface PhoneNumber extends Cloneable, Comparable<PhoneNumber>, Country
      *
      * @return the {@link String description} of this {@link PhoneNumber.Type}.
      */
-    public @NotNull String getDescription() {
+    public String getDescription() {
       return this.description;
     }
 
