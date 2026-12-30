@@ -333,6 +333,32 @@ public class Distance implements Comparable<Distance> {
   }
 
   /**
+   * Determines whether this {@link Distance} is less than the given {@link Distance}.
+   *
+   * @param distance {@link Distance} to compare to this {@link Distance}.
+   * @return {@literal true} if this {@link Distance} is less than the given {@link Distance},
+   * or the given {@link Distance} is {@literal null}, otherwise return {@literal false}.
+   * @see #compareTo(Distance)
+   */
+  @NullSafe
+  public boolean isLessThan(@Nullable Distance distance) {
+    return distance == null || this.compareTo(distance) < 0;
+  }
+
+  /**
+   * Determines whether this {@link Distance} is less than the given {@link Distance}.
+   *
+   * @param distance {@link Distance} to compare to this {@link Distance}.
+   * @return {@literal true} if this {@link Distance} is less than the given {@link Distance},
+   * or the given {@link Distance} is {@literal null}, otherwise return {@literal false}.
+   * @see #compareTo(Distance)
+   */
+  @NullSafe
+  public boolean isLessThanEqualTo(@Nullable Distance distance) {
+    return distance == null || this.compareTo(distance) <= 0;
+  }
+
+  /**
    * Determines whether the {@link #getLengthUnit()} used to quantify the {@link #getMeasurement()}
    * of this {@link Distance} is in {@link LengthUnit#METER meters}.
    *

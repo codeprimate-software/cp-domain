@@ -269,6 +269,20 @@ class DistanceUnitTests {
   }
 
   @Test
+  void isLessThan() {
+    assertThat(Distance.of(2.0d).isLessThan(Distance.of(1.0d))).isFalse();
+    assertThat(Distance.of(2.0d).isLessThan(Distance.of(2.0d))).isFalse();
+    assertThat(Distance.of(2.0d).isLessThan(Distance.of(3.0d))).isTrue();
+  }
+
+  @Test
+  void isLessThanEqualTo() {
+    assertThat(Distance.of(2.0d).isLessThanEqualTo(Distance.of(1.0d))).isFalse();
+    assertThat(Distance.of(2.0d).isLessThanEqualTo(Distance.of(2.0d))).isTrue();
+    assertThat(Distance.of(2.0d).isLessThanEqualTo(Distance.of(3.0d))).isTrue();
+  }
+
+  @Test
   void isMetricReturnsTrue() {
 
     assertThat(Distance.of(1000.0d, LengthUnit.NANOMETER).isMetric()).isTrue();
