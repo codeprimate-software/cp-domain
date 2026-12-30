@@ -35,7 +35,6 @@ import org.cp.elements.lang.Assert;
 import org.cp.elements.lang.Constants;
 import org.cp.elements.lang.Integers;
 import org.cp.elements.lang.StringUtils;
-import org.cp.elements.lang.annotation.NotNull;
 import org.cp.elements.lang.annotation.NullSafe;
 import org.cp.elements.lang.annotation.Nullable;
 import org.cp.elements.util.ArrayUtils;
@@ -71,7 +70,7 @@ public class People implements Group<Person> {
    *
    * @return a new, empty {@link Group} of {@link People}.
    */
-  public static @NotNull People empty() {
+  public static People empty() {
     return new People();
   }
 
@@ -97,7 +96,7 @@ public class People implements Group<Person> {
    * @see #of(Iterable)
    */
   @NullSafe
-  public static @NotNull People of(Person... people) {
+  public static People of(Person... people) {
 
     People group = new People();
 
@@ -117,7 +116,7 @@ public class People implements Group<Person> {
    * @see #of(Person...)
    */
   @NullSafe
-  public static @NotNull People of(Iterable<Person> people) {
+  public static People of(Iterable<Person> people) {
 
     People group = new People();
 
@@ -134,7 +133,7 @@ public class People implements Group<Person> {
    * @throws IllegalArgumentException if {@link Person} is {@literal null}.
    * @see #of(Person...)
    */
-  public static @NotNull People one(Person person) {
+  public static People one(Person person) {
     Assert.notNull(person, "Single Person is required");
     return of(person);
   }
@@ -238,7 +237,7 @@ public class People implements Group<Person> {
    * @return this {@link Group} of {@link People}.
    * @see #getName()
    */
-  public @NotNull People named(@Nullable String name) {
+  public People named(@Nullable String name) {
     this.name = name;
     return this;
   }
@@ -268,7 +267,7 @@ public class People implements Group<Person> {
     return builder.toString();
   }
 
-  private @NotNull String toString(@NotNull Person person) {
+  private String toString(Person person) {
 
     String resolvedMiddleName = person.getMiddleName()
       .map(StringUtils.SINGLE_SPACE::concat)
