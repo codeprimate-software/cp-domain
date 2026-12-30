@@ -49,7 +49,7 @@ import org.cp.elements.lang.support.AbstractVersionedObject;
 import org.cp.elements.util.ComparatorResultBuilder;
 
 /**
- * Abstract Data Type (ADT) defining and modeling a person, or human being.
+ * Abstract Data Type (ADT) defining and modeling a {@literal person}, or {@literal human being}.
  *
  * @author John Blum
  * @see java.io.Serializable
