@@ -192,6 +192,20 @@ class DistanceUnitTests {
   }
 
   @Test
+  void isGreaterThan() {
+    assertThat(Distance.of(2.0d).isGreaterThan(Distance.of(1.0d))).isTrue();
+    assertThat(Distance.of(2.0d).isGreaterThan(Distance.of(2.0d))).isFalse();
+    assertThat(Distance.of(2.0d).isGreaterThan(Distance.of(3.0d))).isFalse();
+  }
+
+  @Test
+  void isGreaterThanEqualTo() {
+    assertThat(Distance.of(2.0d).isGreaterThanEqualTo(Distance.of(1.0d))).isTrue();
+    assertThat(Distance.of(2.0d).isGreaterThanEqualTo(Distance.of(2.0d))).isTrue();
+    assertThat(Distance.of(2.0d).isGreaterThan(Distance.of(3.0d))).isFalse();
+  }
+
+  @Test
   void isInFeetReturnsTrue() {
     assertThat(Distance.of(10.0d, LengthUnit.FOOT).isInFeet()).isTrue();
   }

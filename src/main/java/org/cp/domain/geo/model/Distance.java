@@ -243,6 +243,32 @@ public class Distance implements Comparable<Distance> {
   }
 
   /**
+   * Determines whether this {@link Distance} is greater than the given {@link Distance}.
+   *
+   * @param distance {@link Distance} to compare to this {@link Distance}.
+   * @return {@literal true} if this {@link Distance} is greater than the given {@link Distance},
+   * or the given {@link Distance} is {@literal null}, otherwise return {@literal false}.
+   * @see #compareTo(Distance)
+   */
+  @NullSafe
+  public boolean isGreaterThan(@Nullable Distance distance) {
+    return distance == null || compareTo(distance) > 0;
+  }
+
+  /**
+   * Determines whether this {@link Distance} is greater than equal to the given {@link Distance}.
+   *
+   * @param distance {@link Distance} to compare to this {@link Distance}.
+   * @return {@literal true} if this {@link Distance} is greater than equal to the given {@link Distance},
+   * or the given {@link Distance} is {@literal null}, otherwise return {@literal false}.
+   * @see #compareTo(Distance)
+   */
+  @NullSafe
+  public boolean isGreaterThanEqualTo(@Nullable Distance distance) {
+    return distance == null || compareTo(distance) >= 0;
+  }
+
+  /**
    * Determines whether this {@link Distance} is {@link #getMeasurement() measured} in {@link LengthUnit#FOOT feet}.
    *
    * @return a boolean value indicating whether this {@link Distance}
