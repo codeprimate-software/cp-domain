@@ -23,24 +23,29 @@ import org.cp.elements.lang.MathUtils;
 import org.cp.elements.lang.ObjectUtils;
 import org.cp.elements.lang.annotation.Dsl;
 import org.cp.elements.lang.annotation.FluentApi;
-import org.cp.elements.lang.annotation.NotNull;
+import org.cp.elements.lang.annotation.Immutable;
+import org.cp.elements.lang.annotation.NullSafe;
 import org.cp.elements.lang.annotation.Nullable;
 
 /**
  * Abstract Data Type (ADT) modeling {@literal elevation} or {@literal altitude}.
  *
  * @author John Blum
- * @see java.io.Serializable
- * @see java.lang.Comparable
- * @see org.cp.elements.enums.LengthUnit
- * @see org.cp.elements.lang.annotation.FluentApi
+ * @see Comparable
+ * @see FluentApi
+ * @see Immutable
+ * @see LengthUnit
+ * @see Serializable
  * @since 0.1.0
  */
 @FluentApi
+@Immutable
 public class Elevation implements Comparable<Elevation>, Serializable {
 
   protected static final double SEA_LEVEL_VALUE = 0.0d;
   protected static final double ONE = 1.0d;
+
+  public static final Elevation SEA_LEVEL = new Elevation(SEA_LEVEL_VALUE);
 
   protected static final LengthUnit DEFAULT_LENGTH_UNIT = LengthUnit.getDefault();
 
@@ -59,7 +64,8 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * using a {@link LengthUnit default unit of measurement}.
    * @see #Elevation(double)
    */
-  public static @NotNull Elevation at(double altitude) {
+  @Dsl
+  public static Elevation at(double altitude) {
     return new Elevation(altitude);
   }
 
@@ -70,8 +76,9 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @return a new {@link Elevation} at {@literal sea level}.
    * @see #at(double)
    */
-  public static @NotNull Elevation atSeaLevel() {
-    return at(SEA_LEVEL_VALUE);
+  @Dsl
+  public static Elevation atSeaLevel() {
+    return SEA_LEVEL;
   }
 
   /**
@@ -81,6 +88,7 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @return the given {@link Elevation} if not {@literal null}, otherwise return {@link Elevation#atSeaLevel()}.
    * @see #atSeaLevel()
    */
+  @NullSafe
   public static Elevation nullSafe(@Nullable Elevation elevation) {
     return elevation != null ? elevation : Elevation.atSeaLevel();
   }
@@ -101,7 +109,6 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @see org.cp.elements.enums.LengthUnit#getDefault()
    */
   public Elevation(double altitude) {
-
     this.altitude = altitude;
     this.lengthUnit = DEFAULT_LENGTH_UNIT;
   }
@@ -130,7 +137,7 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * of this {@link Elevation}.
    * @see org.cp.elements.enums.LengthUnit
    */
-  public @NotNull LengthUnit getLengthUnit() {
+  public LengthUnit getLengthUnit() {
     LengthUnit lengthUnit = this.lengthUnit;
     return lengthUnit != null ? lengthUnit : DEFAULT_LENGTH_UNIT;
   }
@@ -158,7 +165,7 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @see #setLengthUnit(LengthUnit)
    */
   @Dsl
-  public @NotNull Elevation in(@Nullable LengthUnit lengthUnit) {
+  public Elevation in(@Nullable LengthUnit lengthUnit) {
     setLengthUnit(lengthUnit);
     return this;
   }
@@ -172,8 +179,7 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @see org.cp.elements.lang.annotation.Dsl
    * @see #in(LengthUnit)
    */
-  @Dsl
-  public @NotNull Elevation inFeet() {
+  public Elevation inFeet() {
     return in(LengthUnit.FOOT);
   }
 
@@ -254,7 +260,7 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @see #getAltitude()
    */
   @Override
-  public int compareTo(@NotNull Elevation that) {
+  public int compareTo(Elevation that) {
 
     double thisValue = this.getAltitude() * this.getLengthUnit().getMeterConversionFactor();
     double thatValue = that.getAltitude() * that.getLengthUnit().getMeterConversionFactor();
@@ -306,7 +312,7 @@ public class Elevation implements Comparable<Elevation>, Serializable {
    * @see java.lang.Object#toString()
    */
   @Override
-  public @NotNull String toString() {
+  public String toString() {
 
     double altitude = getAltitude();
 
@@ -314,6 +320,6 @@ public class Elevation implements Comparable<Elevation>, Serializable {
       ? getLengthUnit().getPluralName().toLowerCase()
       : getLengthUnit().name().toLowerCase();
 
-    return String.format(ELEVATION_TO_STRING, altitude, unitName);
+    return ELEVATION_TO_STRING.formatted(altitude, unitName);
   }
 }
