@@ -31,7 +31,6 @@ import org.cp.elements.lang.StringUtils;
 import org.cp.elements.lang.Visitable;
 import org.cp.elements.lang.annotation.Alias;
 import org.cp.elements.lang.annotation.Immutable;
-import org.cp.elements.lang.annotation.NotNull;
 import org.cp.elements.lang.annotation.Nullable;
 import org.cp.elements.lang.annotation.ThreadSafe;
 import org.cp.elements.security.model.User;
@@ -66,7 +65,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @return a new {@link EmailAddress} copied from the existing, required {@link EmailAddress}.
    * @throws IllegalArgumentException if the given {@link EmailAddress} to copy is {@literal null}.
    */
-  public static @NotNull EmailAddress from(@NotNull EmailAddress emailAddress) {
+  public static EmailAddress from(EmailAddress emailAddress) {
     Assert.notNull(emailAddress, "Email Address to copy is required");
     return new EmailAddress(emailAddress.getUser(), emailAddress.getDomain());
   }
@@ -84,9 +83,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @see org.cp.elements.security.model.User
    */
   @JsonCreator
-  public static @NotNull EmailAddress of(@NotNull @JsonProperty("user") User<String> user,
-      @NotNull @JsonProperty("domain") Domain domain) {
-
+  public static EmailAddress of(@JsonProperty("user") User<String> user, @JsonProperty("domain") Domain domain) {
     return new EmailAddress(user, domain);
   }
 
@@ -103,7 +100,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @throws IllegalArgumentException if the given {@link String email address} to parse is {@literal null}
    * or {@literal empty}, or if the given {@link String email address} format is not valid.
    */
-  public static @NotNull EmailAddress parse(@NotNull String emailAddress) {
+  public static EmailAddress parse(String emailAddress) {
 
     int indexOfAtSymbol = assertEmailAddress(emailAddress);
 
@@ -139,7 +136,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @see org.cp.domain.contact.email.model.EmailAddress.Domain
    * @see org.cp.elements.security.model.User
    */
-  public EmailAddress(@NotNull User<String> user, @NotNull Domain domain) {
+  public EmailAddress(User<String> user, Domain domain) {
 
     this.user = ObjectUtils.requireObject(user, "User is required");
     this.domain = ObjectUtils.requireObject(domain, "Domain is required");
@@ -151,7 +148,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @return the {@link Domain} of this {@link EmailAddress}.
    * @see Domain
    */
-  public @NotNull Domain getDomain() {
+  public Domain getDomain() {
     return this.domain;
   }
 
@@ -162,7 +159,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @see Domain#toString()
    * @see #getDomain()
    */
-  public @NotNull String getDomainName() {
+  public String getDomainName() {
     return getDomain().toString();
   }
 
@@ -172,7 +169,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @return the {@link User} of this {@link EmailAddress}.
    * @see org.cp.elements.security.model.User
    */
-  public @NotNull User<String> getUser() {
+  public User<String> getUser() {
     return this.user;
   }
 
@@ -184,7 +181,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
    * @see org.cp.elements.security.model.User#getName()
    * @see #getUser()
    */
-  public @NotNull String getUsername() {
+  public String getUsername() {
     return getUser().getName();
   }
 
@@ -197,7 +194,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
 
   @Override
   @SuppressWarnings({ "rawtypes", "unchecked" })
-  public int compareTo(@NotNull EmailAddress that) {
+  public int compareTo(EmailAddress that) {
 
     return ComparatorResultBuilder.<Comparable>create()
       .doCompare(this.getDomain(), that.getDomain())
@@ -226,7 +223,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
   }
 
   @Override
-  public @NotNull String toString() {
+  public String toString() {
     return EMAIL_ADDRESS_TO_STRING.formatted(getUsername(), getDomainName());
   }
 
@@ -257,7 +254,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * @return a new {@link Domain} copied from the existing, required {@link Domain}.
      * @throws IllegalArgumentException if the given {@link Domain} to copy is {@literal null}.
      */
-    public static @NotNull Domain from(@NotNull Domain domain) {
+    public static Domain from(Domain domain) {
       Assert.notNull(domain, "Domain to copy is required");
       return new Domain(domain.getName(), domain.getExtension());
     }
@@ -274,9 +271,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * @see org.cp.domain.contact.email.model.EmailAddress.Domain.Extension
      */
     @JsonCreator
-    public static @NotNull Domain of(@NotNull @JsonProperty("name") String name,
-        @NotNull @JsonProperty("extension") Extension extension) {
-
+    public static Domain of(@JsonProperty("name") String name, @JsonProperty("extension") Extension extension) {
       return new Domain(name, extension);
     }
 
@@ -292,7 +287,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * @throws IllegalArgumentException if the given {@link String name} or {@link String extension name}
      * is {@literal null} or {@literal empty}.
      */
-    public static @NotNull Domain of(@NotNull String name, @NotNull String extensionName) {
+    public static Domain of(String name, String extensionName) {
       return new Domain(name, extensionName);
     }
 
@@ -307,7 +302,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * @throws IllegalArgumentException if the given {@link String domain name} is {@literal null} or {@literal empty},
      * or the {@link String domain name} format is not valid.
      */
-    public static @NotNull Domain parse(@NotNull String domainName) {
+    public static Domain parse(String domainName) {
 
       int indexOfDot = assertDomainName(domainName);
 
@@ -353,8 +348,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * or {@link Extension} is {@literal null}.
      * @see org.cp.domain.contact.email.model.EmailAddress.Domain.Extension
      */
-    public Domain(@NotNull String name, @NotNull Extension extension) {
-
+    public Domain(String name, Extension extension) {
       this.name = StringUtils.requireText(name, "Name [%s] is required");
       this.extension = ObjectUtils.requireObject(extension, "Domain Extension is required");
     }
@@ -369,7 +363,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * @throws IllegalArgumentException if the given {@link String name} or {@link String extension name}
      * is {@literal null} or {@literal empty}.
      */
-    public Domain(@NotNull String name, @NotNull String extensionName) {
+    public Domain(String name, String extensionName) {
       this(name, resolveExtension(extensionName));
     }
 
@@ -379,7 +373,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      * @return the {@link String name} of this {@link Domain}.
      */
     @Override
-    public @NotNull String getName() {
+    public String getName() {
       return this.name;
     }
 
@@ -403,18 +397,18 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
      *
      * @return the {@link String extension name} of this {@link Domain}.
      */
-    public @NotNull String getExtensionName() {
+    public String getExtensionName() {
       return getExtension().getName();
     }
 
     @Override
     @SuppressWarnings("all")
-    protected @NotNull Object clone() throws CloneNotSupportedException {
+    protected Object clone() throws CloneNotSupportedException {
       return from(this);
     }
 
     @Override
-    public int compareTo(@NotNull Domain that) {
+    public int compareTo(Domain that) {
 
       return ComparatorResultBuilder.<String>create()
         .doCompare(this.getExtensionName(), that.getExtensionName())
@@ -443,7 +437,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
     }
 
     @Override
-    public @NotNull String toString() {
+    public String toString() {
       String domainName = getName();
       String extension = getExtensionName().toLowerCase();
       return DOMAIN_TO_STRING.formatted(domainName, extension);
@@ -468,7 +462,7 @@ public class EmailAddress implements Cloneable, Comparable<EmailAddress>, JsonSe
        * @throws IllegalArgumentException if {@link String name} is {@literal null} or {@literal empty}.
        */
       @JsonCreator
-      static Extension named(@NotNull String name) {
+      static Extension named(String name) {
         Assert.hasText(name, "Name [%s] is required", name);
         return () -> name;
       }
