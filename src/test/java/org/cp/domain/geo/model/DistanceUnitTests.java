@@ -486,4 +486,18 @@ class DistanceUnitTests {
     assertThat(Distance.inFeet(1.0d).toString()).isEqualTo("1.0 FOOT");
     assertThat(Distance.inFeet(2.0d).toString()).isEqualTo("2.0 FEET");
   }
+
+  @Test
+  void zeroDistance() {
+
+    var distance = Distance.zero();
+
+    assertThat(distance).isNotNull();
+    assertThat(distance.getMeasurement()).isZero();
+    assertThat(distance.getLengthUnit()).isEqualTo(LengthUnit.getDefault());
+    assertThat(distance.toYards().getMeasurement()).isZero();
+    assertThat(distance.toMeters().getMeasurement()).isZero();
+    assertThat(distance.toKilometers().getMeasurement()).isZero();
+    assertThat(distance).isSameAs(Distance.zero());
+  }
 }

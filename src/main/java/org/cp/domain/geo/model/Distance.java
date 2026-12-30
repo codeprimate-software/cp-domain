@@ -20,19 +20,22 @@ import java.util.function.Function;
 import org.cp.elements.enums.LengthUnit;
 import org.cp.elements.lang.Assert;
 import org.cp.elements.lang.ObjectUtils;
+import org.cp.elements.lang.annotation.FluentApi;
 import org.cp.elements.lang.annotation.Immutable;
-import org.cp.elements.lang.annotation.NotNull;
 import org.cp.elements.lang.annotation.NullSafe;
 import org.cp.elements.lang.annotation.Nullable;
 
 /**
- * Abstract Data Type (ADT) used to model distance from one point to different, distant point.
+ * Abstract Data Type (ADT) used to model distance between two points in a geographic area.
  *
  * @author John Blum
- * @see java.lang.Comparable
- * @see org.cp.elements.enums.LengthUnit
+ * @see Comparable
+ * @see FluentApi
+ * @see Immutable
+ * @see LengthUnit
  * @since 0.1.0
  */
+@FluentApi
 @Immutable
 public class Distance implements Comparable<Distance> {
 
@@ -54,7 +57,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.domain.geo.model.Distance
    * @see #of(double, LengthUnit)
    */
-  public static @NotNull Distance inFeet(double measurement) {
+  public static Distance inFeet(double measurement) {
     return of(measurement, LengthUnit.FOOT);
   }
 
@@ -70,7 +73,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.domain.geo.model.Distance
    * @see #of(double, LengthUnit)
    */
-  public static @NotNull Distance inKilometers(double measurement) {
+  public static Distance inKilometers(double measurement) {
     return of(measurement, LengthUnit.KILOMETER);
   }
 
@@ -86,7 +89,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.domain.geo.model.Distance
    * @see #of(double, LengthUnit)
    */
-  public static @NotNull Distance inMeters(double measurement) {
+  public static Distance inMeters(double measurement) {
     return of(measurement, LengthUnit.METER);
   }
 
@@ -102,7 +105,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.domain.geo.model.Distance
    * @see #of(double, LengthUnit)
    */
-  public static @NotNull Distance inMiles(double measurement) {
+  public static Distance inMiles(double measurement) {
     return of(measurement, LengthUnit.MILE);
   }
 
@@ -118,7 +121,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.domain.geo.model.Distance
    * @see #of(double, LengthUnit)
    */
-  public static @NotNull Distance inYards(double measurement) {
+  public static Distance inYards(double measurement) {
     return of(measurement, LengthUnit.YARD);
   }
 
@@ -146,7 +149,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.domain.geo.model.Distance
    * @see #of(double, LengthUnit)
    */
-  public static @NotNull Distance of(double measurement) {
+  public static Distance of(double measurement) {
     return of(measurement, LengthUnit.getDefault());
   }
 
@@ -164,8 +167,17 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.elements.enums.LengthUnit
    * @see org.cp.domain.geo.model.Distance
    */
-  public static @NotNull Distance of(double measurement, @NotNull LengthUnit lengthUnit) {
+  public static Distance of(double measurement, LengthUnit lengthUnit) {
     return new Distance(measurement, lengthUnit);
+  }
+
+  /**
+   * Factory method used to return a {@link Distance} of {@link Distance#ZERO}.
+   *
+   * @return {@link Distance#ZERO}.
+   */
+  public static Distance zero() {
+    return ZERO;
   }
 
   /**
@@ -179,7 +191,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.elements.enums.LengthUnit
    */
   @NullSafe
-  static boolean isMetric(@NotNull LengthUnit lengthUnit) {
+  static boolean isMetric(@Nullable LengthUnit lengthUnit) {
     return lengthUnit != null && lengthUnit.name().toLowerCase().endsWith(METER_NAME);
   }
 
@@ -215,7 +227,7 @@ public class Distance implements Comparable<Distance> {
    * @see org.cp.elements.enums.LengthUnit
    * @see #getMeasurement()
    */
-  public @NotNull LengthUnit getLengthUnit() {
+  public LengthUnit getLengthUnit() {
     return this.lengthUnit;
   }
 
@@ -343,7 +355,7 @@ public class Distance implements Comparable<Distance> {
    * @see Distance.ConversionFunctions#TO_FEET
    * @see #isInFeet()
    */
-  public @NotNull Distance toFeet() {
+  public Distance toFeet() {
     return isInFeet() ? this : ConversionFunctions.TO_FEET.apply(this);
   }
 
@@ -358,7 +370,7 @@ public class Distance implements Comparable<Distance> {
    * @see Distance.ConversionFunctions#TO_KILOMETERS
    * @see #isInKilometers()
    */
-  public @NotNull Distance toKilometers() {
+  public Distance toKilometers() {
     return isInKilometers() ? this : ConversionFunctions.TO_KILOMETERS.apply(this);
   }
 
@@ -377,7 +389,7 @@ public class Distance implements Comparable<Distance> {
    * @see #inMeters(double)
    * @see #isInMeters()
    */
-  public @NotNull Distance toMeters() {
+  public Distance toMeters() {
     return isInMeters() ? this : Distance.inMeters(getMeasurement() * getLengthUnit().getMeterConversionFactor());
   }
 
@@ -392,7 +404,7 @@ public class Distance implements Comparable<Distance> {
    * @see Distance.ConversionFunctions#TO_MILES
    * @see #isInMiles()
    */
-  public @NotNull Distance toMiles() {
+  public Distance toMiles() {
     return isInMiles() ? this : ConversionFunctions.TO_MILES.apply(this);
   }
 
@@ -407,7 +419,7 @@ public class Distance implements Comparable<Distance> {
    * @see Distance.ConversionFunctions#TO_YARDS
    * @see #isInYards()
    */
-  public @NotNull Distance toYards() {
+  public Distance toYards() {
     return isInYards() ? this : ConversionFunctions.TO_YARDS.apply(this);
   }
 
@@ -430,7 +442,7 @@ public class Distance implements Comparable<Distance> {
    * @see #toMeters()
    */
   @Override
-  public int compareTo(@NotNull Distance distance) {
+  public int compareTo(Distance distance) {
     return Double.compare(this.toMeters().getMeasurement(), distance.toMeters().getMeasurement());
   }
 
@@ -663,7 +675,7 @@ public class Distance implements Comparable<Distance> {
     TO_FEET {
 
       @Override
-      public @NotNull Distance apply(@NotNull Distance distance) {
+      public Distance apply(Distance distance) {
 
         Assert.notNull(distance, "Distance is required");
 
@@ -678,7 +690,7 @@ public class Distance implements Comparable<Distance> {
     TO_KILOMETERS {
 
       @Override
-      public @NotNull Distance apply(@NotNull Distance distance) {
+      public Distance apply(Distance distance) {
 
         Assert.notNull(distance, "Distance is required");
 
@@ -694,7 +706,7 @@ public class Distance implements Comparable<Distance> {
     TO_METERS {
 
       @Override
-      public @NotNull Distance apply(@NotNull Distance distance) {
+      public Distance apply(Distance distance) {
         return ObjectUtils.requireObject(distance, "Distance is required").toMeters();
       }
     },
@@ -702,7 +714,7 @@ public class Distance implements Comparable<Distance> {
     TO_MILES {
 
       @Override
-      public @NotNull Distance apply(@NotNull Distance distance) {
+      public Distance apply(Distance distance) {
 
         Assert.notNull(distance, "Distance is required");
 
@@ -717,7 +729,7 @@ public class Distance implements Comparable<Distance> {
     TO_YARDS {
 
       @Override
-      public @NotNull Distance apply(@NotNull Distance distance) {
+      public Distance apply(Distance distance) {
 
         Assert.notNull(distance, "Distance is required");
 
