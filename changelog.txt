@@ -3,9 +3,31 @@ Codeprimate Domain changelog.txt
 https://github.com/codeprimate-software/cp-domain/blob/main/changelog.txt
 
 
+0.4.0 - 2026-December-31
+------------------------
+Release Codeprimate Domain 0.4.0
+
+* Built with Oracle Java (JDK) 17.0.18 2026-01-20 LTS (build 17.0.18+8-LTS-264)
+* Built with Oracle Java (JDK) 21.0.12 2026-07-21 LTS (build 21.0.12+7-LTS-205)
+* Built with Oracle Java (JDK )25.0.5.1 2026-11-17 LTS (build  25.0.5.1+4-LTS-20)
+* Adds isFemale(), isMale() and isNonBinary() query methods to Gender enum
+* Adds isChild() query method to Person
+* Adds nullSafe(:People) factory method to People
+* Adds nullSafe(:Coordinates) factory method to Coordinates
+* Adds nullSafe(:Distance) factory method to Distance
+* Adds nullSafe(:Elevation) factory method to Elevation
+* Adds ZERO constant, zero() factory method and isZero() query method to Distance
+* Adds isGreaterThan(..), isGreaterThanEqualTo(..), isLessThan(..) and isLessThanEqualTo(..) query methods to Distance
+* Adds isHigherThan(..) and isHigherThanSameAs(..), isLowerThan(..) and isLowerThanSameAs(..) query methods to Elevation
+* Upgrades to Apache Maven 3.9.16
+* Upgrades to Codeprimate Build 2.2.0
+* Upgrades to Codeprimate Elements 2.0.0
+* Upgrades to Google Guava 33.8.0-jre
+* Upgrades to Google Protobuf 4.37.1
+
 0.3.0 - 2025-March-03
 ---------------------
-Release Codprimate Domain 0.2.0 with support for Jackson JSON de/serialization of Domain application types.
+Release Codeprimate Domain 0.3.0 with support for Jackson JSON de/serialization of Domain application types.
 
 * Built with Oracle Java (JDK) 17.0.14 2025-01-21 LTS (build 17.0.14+8-LTS-191).
 * Builds and supports Domain on (up to) Java 21.0.6 (JDK) 2025-01-21 LTS (build 21.0.6+8-LTS-188).
@@ -17,11 +39,11 @@ Release Codprimate Domain 0.2.0 with support for Jackson JSON de/serialization o
 * Upgrades to Codeprimate Build 2.0.0-M6.
 * Upgrades to Codeprimate Elements 2.0.0-M5.
 * Upgrades to Google Guava 33.4.0-jre.
-* Upgrades to Google Protobuf 5.0.0.
+* Upgrades to Google Protobuf 4.30.0-RC2.
 
 0.2.0 - 2024-July-30
 --------------------
-Release Codprimate Domain 0.2.0 with support for Google Protobuf de/serialization of Domain application types.
+Release Codeprimate Domain 0.2.0 with support for Google Protobuf de/serialization of Domain application types.
 
 * Build on Oracle Java (JDK) 17.0.12 2024-07-16 LTS (build 17.0.12+8-LTS-286).
 * Builds and supports Domain on (up to) Java (JDK) 21 2024-07-16 LTS (build 21.0.4+8-LTS-274).
