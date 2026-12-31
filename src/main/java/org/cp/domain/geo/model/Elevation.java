@@ -262,6 +262,32 @@ public class Elevation implements Comparable<Elevation>, Serializable {
   }
 
   /**
+   * Determines whether this {@link Elevation} is lower than the given {@link Elevation}.
+   *
+   * @param elevation {@link Elevation} to compare to this {@link Elevation}.
+   * @return {@literal true} if this {@link Elevation} is lower than the given {@link Elevation},
+   * or the given {@link Elevation} is {@literal null}, otherwise return {@literal false}.
+   * @see #compareTo(Elevation)
+   */
+  @NullSafe
+  public boolean isLowerThan(@Nullable Elevation elevation) {
+    return elevation == null || compareTo(elevation) < 0;
+  }
+
+  /**
+   * Determines whether this {@link Elevation} is lower than or the same as the given {@link Elevation}.
+   *
+   * @param elevation {@link Elevation} to compare to this {@link Elevation}.
+   * @return {@literal true} if this {@link Elevation} is lower than or the same as the given {@link Elevation},
+   * or the given {@link Elevation} is {@literal null}, otherwise return {@literal false}.
+   * @see #compareTo(Elevation)
+   */
+  @NullSafe
+  public boolean isLowerThanSameAs(@Nullable Elevation elevation) {
+    return elevation == null || compareTo(elevation) <= 0;
+  }
+
+  /**
    * Converts this {@link Elevation} to a {@link Double measurement} in meters.
    *
    * @return this {@link Elevation} as a {@link Double measurement} in meters.

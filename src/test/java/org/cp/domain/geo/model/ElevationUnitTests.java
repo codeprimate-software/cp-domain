@@ -211,6 +211,20 @@ class ElevationUnitTests {
   }
 
   @Test
+  void isLowerThan() {
+    assertThat(Elevation.at(2.0d).isLowerThan(Elevation.at(1.0d))).isFalse();
+    assertThat(Elevation.at(2.0d).isLowerThan(Elevation.at(2.0d))).isFalse();
+    assertThat(Elevation.at(2.0d).isLowerThanSameAs(Elevation.at(3.0d))).isTrue();
+  }
+
+  @Test
+  void isLowerThanSameAs() {
+    assertThat(Elevation.at(2.0d).isLowerThanSameAs(Elevation.at(1.0d))).isFalse();
+    assertThat(Elevation.at(2.0d).isLowerThanSameAs(Elevation.at(2.0d))).isTrue();
+    assertThat(Elevation.at(2.0d).isLowerThanSameAs(Elevation.at(3.0d))).isTrue();
+  }
+
+  @Test
   void compareToIsCorrect() {
 
     Elevation fortyEightThousandInches = Elevation.at(48_000.0d).in(LengthUnit.INCH);
