@@ -75,8 +75,8 @@
   <properties>
     <java-module-name>codeprimate.domain</java-module-name>
     <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
-    <changelog-start-date>2024-08-01</changelog-start-date>
-    <changelog-end-date>2025-03-04</changelog-end-date>
+    <changelog-start-date>2025-03-04</changelog-start-date>
+    <changelog-end-date>2026-12-31</changelog-end-date>
     <cp-elements.version>2.0.0</cp-elements.version>
     <google-guava-bom.version>33.8.0-jre</google-guava-bom.version>
     <jacoco.haltOnFailure>false</jacoco.haltOnFailure>
