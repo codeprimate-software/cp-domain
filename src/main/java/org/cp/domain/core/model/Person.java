@@ -443,13 +443,9 @@ public class Person extends AbstractVersionedObject<Person, UUID> implements Clo
 
       LocalDateTime now = LocalDateTime.now();
 
-      Assert.isFalse(birthDate.isAfter(now), () -> {
-
-        DateTimeFormatter birthDateFormatter = DateTimeFormatter.ofPattern(BIRTH_DATE_PATTERN);
-
-        return "Birth date [%1$s] must be on or before today [%2$s]".formatted(
-          birthDateFormatter.format(birthDate.toLocalDate()), birthDateFormatter.format(now.toLocalDate()));
-      });
+      Assert.isFalse(birthDate.isAfter(now), () ->
+        "Birth date [%1$s] must be on or before today [%2$s]"
+          .formatted(formatBirthdate(birthDate), formatBirthdate(now)));
     }
 
     this.birthDate = birthDate;
