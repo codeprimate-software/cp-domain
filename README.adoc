@@ -1,6 +1,6 @@
 [[codeprimate-domain]]
 = Codeprimate Domain
-:version: 0.4.0
+:version: 0.5.0-SNAPSHOT
 
 
 The Codeprimate Domain project is a Java library of common Abstract Data Types (ADT), application domain model objects and entities for recording and processing data in a Java application.
