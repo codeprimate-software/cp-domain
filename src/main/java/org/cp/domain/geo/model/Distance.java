@@ -39,7 +39,6 @@ import org.cp.elements.lang.annotation.Nullable;
 @Immutable
 public class Distance implements Comparable<Distance> {
 
-  @SuppressWarnings("unused")
   public static final Distance ZERO = Distance.of(0.0d);
 
   protected static final String DISTANCE_TO_STRING = "%s %s";
